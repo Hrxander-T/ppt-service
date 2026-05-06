@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PPT Analyzer</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>PPT Analyzer</h1>
+    <p class="sub">Drop a .pptx to extract, analyze and export</p>
+
+    <div id="drop-zone">
+      Drop your .pptx here<br><small>or click to browse</small>
+    </div>
+    <input type="file" id="file-input" accept=".pptx">
+
+    <div class="actions" id="actions"></div>
+    <div id="status"></div>
+    <div id="results"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/features/export.js"></script>
+  <script src="js/features/summarize.js"></script>
+  <script src="js/features/insights.js"></script>
+</body>
+
+</html>
