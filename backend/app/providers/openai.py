@@ -1,11 +1,13 @@
-import os
-from groq import Groq
+from openai import OpenAI
 from .base import AIProvider
+from app.core.config import settings
 
-class GroqProvider(AIProvider):
+class OpenAIProvider(AIProvider):
     def __init__(self):
-        self.client = Groq(api_key=os.environ["GROQ_API_KEY"])
-        self.model = "llama-3.1-8b-instant"
+        self.client = OpenAI(
+            api_key=settings.openai_api_key,
+            )
+        self.model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
 
     def complete(self, prompt: str) -> str:
         response = self.client.chat.completions.create(

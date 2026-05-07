@@ -1,7 +1,12 @@
 import json
-from ai import get_ai_provider
+from app.providers import get_ai_provider
+from app.models.response import InsightsResponse
+from app.core.errors import AppError
+from app.core.logging import setup_logger
 
-def extract_insights(slides: list) -> dict:
+logger = setup_logger(__name__)
+
+def extract_insights(slides: list) -> InsightsResponse:
     ai = get_ai_provider()
 
     full_text = ""
@@ -10,9 +15,11 @@ def extract_insights(slides: list) -> dict:
             full_text += f"\nSlide {slide['slide']}:\n" + "\n".join(slide["texts"])
 
     if not full_text.strip():
-        return {"insights": [], "stats": {}}
+        raise AppError(422, "No text content found in presentation")
 
-    prompt = f"""Analyze this PowerPoint and extract structured insights. Return ONLY this JSON, no extra text:
+    logger.info(f"Extracting insights from {len(slides)} slides")
+
+    prompt = f"""Analyze this PowerPoint and return ONLY this JSON, no extra text:
 {{
   "insights": [
     {{"type": "fact|stat|quote|recommendation|warning", "text": "...", "slide": 1}}
@@ -28,4 +35,4 @@ Slides:
 {full_text}"""
 
     raw = ai.complete(prompt).strip().strip("```json").strip("```").strip()
-    return json.loads(raw)
+    return InsightsResponse(**json.loads(raw))
